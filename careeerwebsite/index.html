@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Career Path Recommender</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>Career Path Finder</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="dark-mode-toggle" id="darkModeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="favorites-btn" id="favoritesBtn">
+                        <i class="fas fa-heart"></i>
+                        Favorites
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Welcome Section -->
+                <section class="welcome-section" id="welcomeSection">
+                    <div class="welcome-content">
+                        <h2>Discover Your Perfect Career Path</h2>
+                        <p>Tell us about your skills, interests, and strengths to get personalized career
+                            recommendations</p>
+                        <button class="cta-btn" id="startBtn">
+                            <i class="fas fa-rocket"></i>
+                            Start Your Journey
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Profile Input Form -->
+                <section class="profile-section" id="profileSection" style="display: none;">
+                    <div class="form-container">
+                        <h2>Tell Us About Yourself</h2>
+                        <form id="profileForm">
+                            <!-- Skills Section -->
+                            <div class="form-group">
+                                <label for="skills">
+                                    <i class="fas fa-code"></i>
+                                    Your Skills
+                                </label>
+                                <div class="skill-tags">
+                                    <div class="skill-options">
+                                        <span class="skill-tag" data-skill="JavaScript">JavaScript</span>
+                                        <span class="skill-tag" data-skill="Python">Python</span>
+                                        <span class="skill-tag" data-skill="Java">Java</span>
+                                        <span class="skill-tag" data-skill="HTML">HTML</span>
+                                        <span class="skill-tag" data-skill="CSS">CSS</span>
+                                        <span class="skill-tag" data-skill="React">React</span>
+                                        <span class="skill-tag" data-skill="Node.js">Node.js</span>
+                                        <span class="skill-tag" data-skill="SQL">SQL</span>
+                                        <span class="skill-tag" data-skill="Git">Git</span>
+                                        <span class="skill-tag" data-skill="Figma">Figma</span>
+                                        <span class="skill-tag" data-skill="Photoshop">Photoshop</span>
+                                        <span class="skill-tag" data-skill="Excel">Excel</span>
+                                        <span class="skill-tag" data-skill="PowerBI">PowerBI</span>
+                                        <span class="skill-tag" data-skill="Tableau">Tableau</span>
+                                        <span class="skill-tag" data-skill="R">R</span>
+                                        <span class="skill-tag" data-skill="Vue.js">Vue.js</span>
+                                        <span class="skill-tag" data-skill="Angular">Angular</span>
+                                        <span class="skill-tag" data-skill="Docker">Docker</span>
+                                        <span class="skill-tag" data-skill="AWS">AWS</span>
+                                        <span class="skill-tag" data-skill="Azure">Azure</span>
+                                        <span class="skill-tag" data-skill="TensorFlow">TensorFlow</span>
+                                        <span class="skill-tag" data-skill="PyTorch">PyTorch</span>
+                                        <span class="skill-tag" data-skill="React Native">React Native</span>
+                                        <span class="skill-tag" data-skill="Flutter">Flutter</span>
+                                        <span class="skill-tag" data-skill="Unity">Unity</span>
+                                        <span class="skill-tag" data-skill="Selenium">Selenium</span>
+                                        <span class="skill-tag" data-skill="MongoDB">MongoDB</span>
+                                    </div>
+                                </div>
+                                <input type="text" id="customSkills" placeholder="Add custom skills (comma separated)">
+                            </div>
+
+                            <!-- Interests Section -->
+                            <div class="form-group">
+                                <label for="interests">
+                                    <i class="fas fa-heart"></i>
+                                    Your Interests
+                                </label>
+                                <div class="interest-options">
+                                    <label class="interest-item">
+                                        <input type="checkbox" value="coding">
+                                        <span class="checkmark"></span>
+                                        <i class="fas fa-code"></i>
+                                        Coding & Programming
+                                    </label>
+                                    <label class="interest-item">
+                                        <input type="checkbox" value="design">
+                                        <span class="checkmark"></span>
+                                        <i class="fas fa-palette"></i>
+                                        Design & Creativity
+                                    </label>
+                                    <label class="interest-item">
+                                        <input type="checkbox" value="data">
+                                        <span class="checkmark"></span>
+                                        <i class="fas fa-chart-bar"></i>
+                                        Data & Analytics
+                                    </label>
+                                    <label class="interest-item">
+                                        <input type="checkbox" value="business">
+                                        <span class="checkmark"></span>
+                                        <i class="fas fa-briefcase"></i>
+                                        Business & Strategy
+                                    </label>
+                                    <label class="interest-item">
+                                        <input type="checkbox" value="research">
+                                        <span class="checkmark"></span>
+                                        <i class="fas fa-microscope"></i>
+                                        Research & Analysis
+                                    </label>
+                                    <label class="interest-item">
+                                        <input type="checkbox" value="communication">
+                                        <span class="checkmark"></span>
+                                        <i class="fas fa-comments"></i>
+                                        Communication & Writing
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Strengths Section -->
+                            <div class="form-group">
+                                <label for="strengths">
+                                    <i class="fas fa-star"></i>
+                                    Your Strengths
+                                </label>
+                                <div class="strength-options">
+                                    <label class="strength-item">
+                                        <input type="checkbox" value="problem-solving">
+                                        <span class="checkmark"></span>
+                                        Problem Solving
+                                    </label>
+                                    <label class="strength-item">
+                                        <input type="checkbox" value="creativity">
+                                        <span class="checkmark"></span>
+                                        Creativity
+                                    </label>
+                                    <label class="strength-item">
+                                        <input type="checkbox" value="leadership">
+                                        <span class="checkmark"></span>
+                                        Leadership
+                                    </label>
+                                    <label class="strength-item">
+                                        <input type="checkbox" value="communication">
+                                        <span class="checkmark"></span>
+                                        Communication
+                                    </label>
+                                    <label class="strength-item">
+                                        <input type="checkbox" value="analytical">
+                                        <span class="checkmark"></span>
+                                        Analytical Thinking
+                                    </label>
+                                    <label class="strength-item">
+                                        <input type="checkbox" value="teamwork">
+                                        <span class="checkmark"></span>
+                                        Teamwork
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Personality Quiz Toggle -->
+                            <div class="quiz-toggle">
+                                <label class="quiz-label">
+                                    <input type="checkbox" id="enableQuiz">
+                                    <span class="slider"></span>
+                                    Take Personality Quiz for Better Recommendations
+                                </label>
+                            </div>
+
+                            <!-- Personality Quiz (Hidden by default) -->
+                            <div class="quiz-section" id="quizSection" style="display: none;">
+                                <h3>Quick Personality Quiz</h3>
+                                <div class="quiz-questions">
+                                    <div class="quiz-question">
+                                        <p>1. What motivates you most?</p>
+                                        <div class="quiz-options">
+                                            <label><input type="radio" name="q1" value="creative"> Creating something
+                                                new</label>
+                                            <label><input type="radio" name="q1" value="analytical"> Solving complex
+                                                problems</label>
+                                            <label><input type="radio" name="q1" value="social"> Helping others</label>
+                                            <label><input type="radio" name="q1" value="leadership"> Leading
+                                                teams</label>
+                                        </div>
+                                    </div>
+                                    <div class="quiz-question">
+                                        <p>2. Your ideal work environment?</p>
+                                        <div class="quiz-options">
+                                            <label><input type="radio" name="q2" value="remote"> Remote/Flexible</label>
+                                            <label><input type="radio" name="q2" value="office"> Traditional
+                                                office</label>
+                                            <label><input type="radio" name="q2" value="startup"> Fast-paced
+                                                startup</label>
+                                            <label><input type="radio" name="q2" value="corporate"> Large
+                                                corporation</label>
+                                        </div>
+                                    </div>
+                                    <div class="quiz-question">
+                                        <p>3. What type of projects excite you?</p>
+                                        <div class="quiz-options">
+                                            <label><input type="radio" name="q3" value="technical"> Technical
+                                                challenges</label>
+                                            <label><input type="radio" name="q3" value="creative"> Creative
+                                                projects</label>
+                                            <label><input type="radio" name="q3" value="data"> Data-driven
+                                                insights</label>
+                                            <label><input type="radio" name="q3" value="business"> Business
+                                                strategy</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-search"></i>
+                                Find My Career Path
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Results Section -->
+                <section class="results-section" id="resultsSection" style="display: none;">
+                    <div class="results-header">
+                        <h2>Your Career Recommendations</h2>
+                        <div class="results-actions">
+                            <button class="retake-btn" id="retakeBtn">
+                                <i class="fas fa-redo"></i>
+                                Retake Assessment
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Match Summary Chart -->
+                    <div class="chart-container">
+                        <canvas id="matchChart"></canvas>
+                    </div>
+
+                    <!-- Career Cards -->
+                    <div class="careers-grid" id="careersGrid">
+                        <!-- Career cards will be populated by JavaScript -->
+                    </div>
+
+                    <!-- Badges Section -->
+                    <div class="badges-section" id="badgesSection">
+                        <h3>Your Achievements</h3>
+                        <div class="badges-container" id="badgesContainer">
+                            <!-- Badges will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Favorites Modal -->
+        <div class="modal" id="favoritesModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-heart"></i> Your Favorite Careers</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="favorites-container" id="favoritesContainer">
+                        <div class="empty-favorites">
+                            <i class="fas fa-heart-broken"></i>
+                            <p>No favorite careers yet. Start exploring and save the ones you love!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
